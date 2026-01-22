@@ -1,10 +1,11 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import React from "react"; // imports react library
+import ReactDOM from "react-dom/client"; //reactdom connects reactdom to browserdom
+import App from "./App"; //importing App.jsx
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
+ReactDOM.createRoot(document.getElementById("root")).render( //where to render
+  // strict mode to detect bugs
+  //app is rendered in html div where id is root
+  <React.StrictMode> 
     <App />
-  </StrictMode>,
-)
+  </React.StrictMode>
+);
