@@ -1,0 +1,95 @@
+/* 
+   This is the main container that holds everything 
+   on the homepage (title, text, button)
+*/
+.home-container {
+
+  /* Enable Flexbox layout */
+  /* Flexbox allows easy alignment of elements */
+  display: flex;
+
+  /* Arrange items vertically instead of horizontally */
+  /* Without this they would appear in a row */
+  flex-direction: column;
+
+  /* Center items vertically in the screen */
+  justify-content: center;
+
+  /* Center items horizontally in the screen */
+  align-items: center;
+
+  /* Make container take full screen height */
+  /* vh = viewport height (browser window height) */
+  height: 100vh;
+
+  /* Center text alignment */
+  text-align: center;
+
+  /* Light background color */
+  background-color: #f5f7fa;
+}
+
+
+/* Styling for the page title */
+.home-title {
+
+  /* Make title larger */
+  font-size: 32px;
+
+  /* Space below title */
+  margin-bottom: 20px;
+
+  /* Dark text color */
+  color: #1e293b;
+}
+
+
+/* Styling for the description text */
+.home-text {
+
+  /* Slightly smaller than title */
+  font-size: 18px;
+
+  /* Prevent text from becoming too wide */
+  max-width: 600px;
+
+  /* Add space below the paragraph */
+  margin-bottom: 30px;
+
+  /* Softer grey text color */
+  color: #475569;
+}
+
+
+/* Styling for the login button */
+.home-button {
+
+  /* Add space inside the button */
+  padding: 12px 25px;
+
+  /* Text size inside button */
+  font-size: 16px;
+
+  /* Blue background color */
+  background-color: #2563eb;
+
+  /* White text color */
+  color: white;
+
+  /* Remove default border */
+  border: none;
+
+  /* Rounded corners */
+  border-radius: 6px;
+
+  /* Show pointer cursor when hovering */
+  cursor: pointer;
+}
+
+
+/* Style when mouse hovers over the button */
+.home-button:hover {
+
+  /* Slightly darker blue when hovering */
+  background-color: #1d4ed8;
+}

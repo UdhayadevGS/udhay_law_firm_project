@@ -1,98 +1,190 @@
+// React library must be imported to use React features like components and hooks
+import React from "react";
+
+// useState is a React Hook.
+// A Hook is a special function provided by React to add features to components.
+// useState lets a component remember values (like email, password, role).
 import { useState } from "react";
-//usestate from react is used to remember variable values in browser
+
+// useNavigate is provided by react-router-dom library.
+// react-router-dom is used for navigation between pages in a React website.
+// useNavigate allows us to change pages without refreshing the browser.
 import { useNavigate } from "react-router-dom";
-//use navigate is used to navigate between urls
+
+// Import the CSS file for styling the login page
+import "../../styles/login.css";
 
 
-//  const [email, setEmail] = useState("");
-// this creates a variable called email and sets it to empty
-// use state is used to save the variable in memory and show the changes in screen , in normal js variable changes but in screen doesn't update
-/* <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        whenever in input box,text is typed, “setEmail updates the state, and React re-renders the UI.”
 
-        */
+// This function creates a React component called Login.
+// A component is a reusable UI part of the application.
 function Login() {
 
-  // React STATE (stores values)
-  const [email, setEmail] = useState("");
-  //setEmail function is created at runtime
-  //react does something like this useState("") → [currentValue, updaterFunction] 
+  // useState("") creates a state variable.
 
-  const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
+  // email → variable that stores the current email value
+  // setEmail → function used to change the email value
 
-  // React Router function
-  const navigate = useNavigate();
+  const emailState = useState("");
+  const email = emailState[0];       // current email value
+  const setEmail = emailState[1];    // function to update email
 
-  
-  // Runs when form is submitted
 
-  function handleLogin(e) {
-    e.preventDefault(); // stop page reload
+  // Same concept for password
+  const passwordState = useState("");
+  const password = passwordState[0];
+  const setPassword = passwordState[1];
 
-    // JavaScript validation
+
+  // State variable for role (client or admin)
+  const roleState = useState("");
+  const role = roleState[0];
+  const setRole = roleState[1];
+
+
+  // useNavigate() returns a function used to move between pages
+  var navigate = useNavigate();
+
+
+
+  // This function runs when the form is submitted
+  function handleLogin(event) {
+
+    // Prevents the form from reloading the entire page
+    event.preventDefault();
+
+
+    // Check if any field is empty
     if (email === "" || password === "" || role === "") {
+
+      // Show alert message
       alert("All fields are required");
+
+      // Stop execution
       return;
     }
 
-    //localStorage most important .. we must set role as localStorage so that we can use in protective layer to know the role we are using in that moment accross different files
 
+    // localStorage is a browser storage system
+    // It allows saving data inside the user's browser.
+
+    // Here we store the selected role
     localStorage.setItem("role", role);
 
 
-    // Role based navigation
+    // Check role and redirect to correct dashboard
     if (role === "client") {
+
+      // Navigate to client dashboard page
       navigate("/client/dashboard");
-    } else if (role === "admin") {
+
+    } 
+    else if (role === "admin") {
+
+      // Navigate to admin dashboard page
       navigate("/admin/dashboard");
+
     }
+
   }
 
+
+
+  // JSX is returned here
+  // JSX looks like HTML but it is actually JavaScript syntax used by React
   return (
-    <div>
-      <h2>Login</h2>
-      <form onSubmit={handleLogin}>
-        <label>Email</label><br />
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
 
-        <br /><br />
+    // Main container for the page
+    <div className="login-container">
 
-        <label>Password</label><br />
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
+      {/* Login card box */}
+      <div className="login-box">
 
-        <br /><br />
+        {/* Page heading */}
+        <h2>Login</h2>
 
-        <label>Login As</label><br />
-        <select
-          value={role}
-          onChange={(e) => setRole(e.target.value)}
-        >
-          <option value="">Select</option>
-          <option value="client">Client</option>
-          <option value="admin">Admin</option>
-        </select>
 
-        <br /><br />
+        {/* Form element */}
+        {/* onSubmit calls handleLogin when the button is pressed */}
+        <form onSubmit={handleLogin}>
 
-        <button type="submit">Login</button>
-      </form>
+
+          {/* Email label */}
+          <label>Email</label>
+
+
+          {/* Email input field */}
+          <input
+            type="email"
+            placeholder="Enter Email"
+            value={email}
+
+            // onChange runs whenever user types something
+            onChange={function(event) {
+
+              // event.target.value gives the typed text
+              setEmail(event.target.value);
+
+            }}
+          />
+
+
+          {/* Password label */}
+          <label>Password</label>
+
+
+          {/* Password input */}
+          <input
+            type="password"
+            placeholder="Enter Password"
+            value={password}
+
+            onChange={function(event) {
+
+              setPassword(event.target.value);
+
+            }}
+          />
+
+
+          {/* Role label */}
+          <label>Login As</label>
+
+
+          {/* Dropdown menu */}
+          <select
+            value={role}
+
+            onChange={function(event) {
+
+              setRole(event.target.value);
+
+            }}
+          >
+
+            <option value="">Select</option>
+
+            <option value="client">Client</option>
+
+            <option value="admin">Admin</option>
+
+          </select>
+
+
+          {/* Submit button */}
+          <button type="submit">Login</button>
+
+
+        </form>
+
+      </div>
+
     </div>
+
   );
+
 }
 
+
+// Export the component so other files (like App.jsx) can use it
 export default Login;
-
-

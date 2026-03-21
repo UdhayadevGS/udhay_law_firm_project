@@ -1,0 +1,73 @@
+/* Main page container */
+
+.client-container{
+
+  padding:40px;
+
+  background:#f7f9fc;
+
+  min-height:100vh;
+
+  font-family:Arial;
+
+}
+
+
+
+/* Page title */
+
+.client-container h2{
+
+  margin-bottom:30px;
+
+}
+
+
+
+/* Case table */
+
+.client-table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  background:white;
+
+}
+
+
+
+/* Table header */
+
+.client-table th{
+
+  background:#4facfe;
+
+  color:white;
+
+  padding:12px;
+
+}
+
+
+
+/* Table cells */
+
+.client-table td{
+
+  padding:12px;
+
+  border-bottom:1px solid #ddd;
+
+}
+
+
+
+/* Hover effect */
+
+.client-table tr:hover{
+
+  background:#f1f5ff;
+
+}

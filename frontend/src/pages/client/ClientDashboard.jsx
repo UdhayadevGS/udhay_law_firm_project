@@ -1,21 +1,102 @@
+// Import React library
+import React from "react";
+
+// Import Navbar component
 import Navbar from "../../components/Navbar";
 
+// Import CSS file for client dashboard
+import "../../styles/client.css";
+
+
+// Create ClientDashboard component
 function ClientDashboard() {
-  return (
-    <div>
+
+
+  // Example cases
+  // In a real system this would come from a database
+  var cases = [
+
+    {
+      id: "CIV101",
+      title: "Kumar vs State",
+      stage: "Evidence",
+      document: "evidence.pdf"
+    },
+
+    {
+      id: "CIV102",
+      title: "Ravi vs Bank",
+      stage: "Trial",
+      document: "contract.pdf"
+    }
+
+  ];
+
+
+  // JSX UI
+  return(
+
+    <div className="client-container">
+
       {/* Navbar with client role */}
       <Navbar role="client" />
 
+      {/* Dashboard heading */}
       <h2>Client Dashboard</h2>
 
-      <p><b>Case Number:</b> CIV-2025-101</p>
-      <p><b>Case Title:</b> Kumar vs State</p>
-      <p><b>Court:</b> District Court, Chennai</p>
-      <p><b>Current Stage:</b> Evidence</p>
-      <p><b>Next Hearing Date:</b> 10 January 2026</p>
-      <p><b>Hearing Purpose:</b> Examination of Witness</p>
+
+      {/* Case table */}
+
+      <table className="client-table">
+
+        <thead>
+
+          <tr>
+
+            <th>Case ID</th>
+            <th>Case Title</th>
+            <th>Stage</th>
+            <th>Document</th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          {/* Loop through all cases */}
+
+          {cases.map(function(c){
+
+            return(
+
+              <tr key={c.id}>
+
+                <td>{c.id}</td>
+
+                <td>{c.title}</td>
+
+                <td>{c.stage}</td>
+
+                <td>{c.document}</td>
+
+              </tr>
+
+            )
+
+          })}
+
+        </tbody>
+
+      </table>
+
     </div>
+
   );
+
 }
 
+
+// Export component so router can use it
 export default ClientDashboard;

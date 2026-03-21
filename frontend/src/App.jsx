@@ -4,7 +4,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 //Routes holds all the Route  - each Route says if  URL is X should component Y
 //Route is one rule
 
-//importing components
+//importing components - ./ means start looking in the current folder
+import Home from "./pages/Home";
 import Login from "./pages/auth/Login";
 import ClientDashboard from "./pages/client/ClientDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
@@ -19,7 +20,8 @@ function App() {
     // "/" is the url after the domain
     <BrowserRouter> 
       <Routes>
-        <Route path="/" element={<Login />} />   {/*if path is route path open element path*/}
+        <Route path="/" element={<Home />} />
+
         <Route path="/login" element={<Login />} />
          {/*if path is client dashboard then do what is said in element */}
           {/*pass it through ProtectedRoute which is in ProctedFile.jsx*/}
